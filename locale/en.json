@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Session cleanup",
+    "description": "Adds a Session cleanup page under Settings for archived sessions and ungrouped sessions. Filter by scope, search or sort, review the root count, related sessions, and estimated space to free, then permanently delete after a two-step confirmation. Deletion also clears stale sidebar summaries and notifies open clients. Grouped, unarchived sessions and child sessions are not listed separately. Formerly Archive cleanup."
+  }
+}
