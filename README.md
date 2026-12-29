@@ -85,7 +85,13 @@ Clearing stale summaries removes only derived projection-cache rows for those al
 
 ## Install
 
-From npm (once published):
+From GitHub:
+
+```sh
+dsh plugin --profile web add https://github.com/baifenzhiyi-cn/dsh-archive-cleanup
+```
+
+From npm (after it is published):
 
 ```sh
 dsh plugin --profile web add dsh-archive-cleanup
@@ -202,6 +208,12 @@ MIT
 - 内置英文与简体中文字典；其他 DSH 界面语言会回退到英文。
 
 ## 安装
+
+从 GitHub 安装：
+
+```sh
+dsh plugin --profile web add https://github.com/baifenzhiyi-cn/dsh-archive-cleanup
+```
 
 发布到 npm 后：
 
