@@ -1,7 +1,7 @@
 {
   "name": "dsh-archive-cleanup",
-  "version": "1.3.1",
-  "description": "Adds a Session cleanup page to Settings for reviewing archived and ungrouped sessions, permanently deleting them in batches, and clearing stale sidebar summaries.",
+  "version": "1.3.2",
+  "description": "在设置中增加「会话清理」页，用于查看并永久删除已归档会话和未分组的会话，以及清理会话文件已不存在的失效侧栏摘要；支持范围筛选、搜索、排序和二次确认批量删除。",
   "type": "module",
   "license": "MIT",
   "author": "dsh-archive-cleanup contributors",
@@ -34,6 +34,7 @@
     "locale/*.json",
     "icon.svg",
     "README.md",
+    "README.en.md",
     "LICENSE"
   ],
   "scripts": {
@@ -50,7 +51,10 @@
     "cleanup",
     "delete",
     "settings",
-    "cordis"
+    "cordis",
+    "会话清理",
+    "归档",
+    "未分组"
   ],
   "dsh": {
     "manifestVersion": 1,

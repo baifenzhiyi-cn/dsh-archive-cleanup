@@ -1,3 +1,4 @@
+# 中文显示名为「会话清理」；下面的 id 和模块名是技术标识，必须保持英文。
 - insert:
     - id: archive-cleanup
       name: dsh-archive-cleanup

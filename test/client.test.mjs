@@ -77,8 +77,8 @@ test('client module registers the settings section and icon with localized copy'
   }
   const usedKeys = new Set()
   for (const call of source.matchAll(/\btr\(([^)]*)\)/g)) {
-    // Ignore comparison operands such as `scope === 'archived'` inside a
-    // translated ternary; only keys used as copy identifiers remain.
+    // 忽略翻译三元表达式里的比较操作数（例如 `scope === 'archived'`），
+    // 只保留作为文案键使用的参数。
     const args = call[1].replace(/(?:===|!==)\s*'[^']*'/g, '')
     for (const literal of args.matchAll(/'([^']+)'/g)) usedKeys.add(literal[1])
   }
@@ -88,7 +88,8 @@ test('client module registers the settings section and icon with localized copy'
     assert.ok(Object.prototype.hasOwnProperty.call(en, key), `missing en key for tr('${key}')`)
   }
   assert.equal(zh.nav, '会话清理')
-  assert.equal(en.nav, 'Session cleanup')
+  assert.equal(en.nav, '会话清理')
+  assert.equal(en, zh, '所有界面语言应共用同一份中文词典')
 
   const section = registrations.find(entry => entry.options.name === 'settings.section')
   assert.ok(section)

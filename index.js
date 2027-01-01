@@ -28,16 +28,15 @@ function announceRemoval(ctx, ids) {
     try {
       ctx.emit('api-session/removed', id)
     } catch {
-      // Client notification is best-effort; the cache rows are already gone.
+      // 客户端通知只是尽力而为；投影缓存行在这里已经删除。
     }
   }
 }
 
 /**
- * Host half of Session cleanup. Registers owner-only Fetch routes under
- * Connection's authenticated `/api` fence: a read-only list, a delete
- * operation restricted to archived sessions and ungrouped root sessions, and
- * cleanups for stale archive records and stale client-side session summaries.
+ * 「会话清理」的 Host 半边。在 Connection 已鉴权的 `/api` 通道下注册仅限
+ * 所有者调用的 Fetch 路由：只读列表、仅允许删除已归档会话和未分组根会话的
+ * 删除操作，以及清理失效归档记录和失效客户端会话摘要的接口。
  */
 export function apply(ctx) {
   const services = {
@@ -59,7 +58,7 @@ export function apply(ctx) {
         return respond({ ok: false, code: 'LIST_FAILED', message: failureMessage(error) }, 500)
       }
     },
-  }), 'archive-cleanup: list route')
+  }), 'archive-cleanup: 列表路由')
 
   ctx.effect(() => ctx.connection.fetch.register({
     path: DELETE_PATH,
@@ -70,7 +69,7 @@ export function apply(ctx) {
       try {
         payload = await request.json()
       } catch {
-        return respond({ ok: false, code: 'INVALID_BODY', message: 'The request body must be JSON.' }, 400)
+        return respond({ ok: false, code: 'INVALID_BODY', message: '请求体必须是有效的 JSON。' }, 400)
       }
       const normalized = normalizeDeleteIds(payload?.ids)
       if (!normalized.ok) {
@@ -88,7 +87,7 @@ export function apply(ctx) {
         return respond({ ok: false, code: 'DELETE_FAILED', message: failureMessage(error) }, 500)
       }
     },
-  }), 'archive-cleanup: delete route')
+  }), 'archive-cleanup: 删除路由')
 
   ctx.effect(() => ctx.connection.fetch.register({
     path: FORGET_PATH,
@@ -107,7 +106,7 @@ export function apply(ctx) {
         return respond({ ok: false, code: 'FORGET_FAILED', message: failureMessage(error) }, 500)
       }
     },
-  }), 'archive-cleanup: forget stale records route')
+  }), 'archive-cleanup: 清理失效归档记录路由')
 
   ctx.effect(() => ctx.connection.fetch.register({
     path: CLEAR_STALE_PATH,
@@ -124,5 +123,5 @@ export function apply(ctx) {
         return respond({ ok: false, code: 'CLEAR_STALE_FAILED', message: failureMessage(error) }, 500)
       }
     },
-  }), 'archive-cleanup: clear stale session summaries route')
+  }), 'archive-cleanup: 清理失效会话缓存路由')
 }

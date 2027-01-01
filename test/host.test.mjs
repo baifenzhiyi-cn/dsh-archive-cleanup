@@ -613,7 +613,7 @@ test('deleteEligibleSessions fails closed when the workspace list is not an arra
   assert.equal(result.ok, false)
   assert.equal(result.failures.length, 1)
   assert.equal(result.failures[0].code, 'ELIGIBILITY_FAILED')
-  assert.match(result.failures[0].message, /workspace list/)
+  assert.match(result.failures[0].message, /工作区列表/)
   assert.equal(registry.deletedCalls.length, 0)
 })
 
@@ -640,7 +640,7 @@ test('buildListModel fails closed when the workspace list is not an array', asyn
       persistence: createPersistence(sessions),
       sessions: { list: () => [] },
     }),
-    /workspace list/,
+    /工作区列表/,
   )
 })
 

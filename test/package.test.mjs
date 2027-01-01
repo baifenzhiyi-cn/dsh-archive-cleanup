@@ -10,6 +10,7 @@ const pkg = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'))
 test('manifest targets exist and declare the DSH bundle and client faces', () => {
   assert.equal(pkg.name, 'dsh-archive-cleanup')
   assert.equal(pkg.type, 'module')
+  assert.match(pkg.description, /会话清理/)
   assert.match(pkg.engines.dsh, /0\.4\.0-rc\.1/)
   assert.equal(pkg.dsh.bundle.patch, './cordis.patch.yml')
   assert.equal(pkg.dsh.client.platform, 'web')
@@ -38,7 +39,7 @@ test('display metadata, icon, and README are complete', () => {
   for (const locale of ['en', 'zh']) {
     const meta = JSON.parse(readFileSync(path.join(root, 'locale', `${locale}.json`), 'utf8')).meta
     assert.equal(typeof meta.title, 'string')
-    assert.ok(meta.title.length > 0)
+    assert.equal(meta.title, '会话清理')
     assert.equal(typeof meta.description, 'string')
     assert.ok(meta.description.length > 30)
     assert.equal(meta.detail, undefined, 'this bundle uses the README fallback')

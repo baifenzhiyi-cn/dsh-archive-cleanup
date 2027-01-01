@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Session cleanup",
-    "description": "Adds a Session cleanup page under Settings for archived sessions and ungrouped sessions. Filter by scope, search or sort, review the root count, related sessions, and estimated space to free, then permanently delete after a two-step confirmation. Deletion also clears stale sidebar summaries and notifies open clients. Grouped, unarchived sessions and child sessions are not listed separately. Formerly Archive cleanup."
+    "title": "会话清理",
+    "description": "在「设置 → 会话清理」中查看已归档会话和未分组的会话，按范围筛选，搜索或排序，核对根会话数、连带子会话数和预计释放空间，并在二次确认后永久删除。删除会清理失效的侧栏摘要并通知已打开的客户端；也可一键清理会话文件已不存在的旧缓存条目。已分组且未归档的会话和子会话不会单独列出。原名「归档删除」。"
   }
 }

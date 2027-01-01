@@ -13,6 +13,8 @@ window.__ModuleLoader__.load({
     const EMPTY_ITEMS = []
     const DELETE_BATCH_SIZE = 200
 
+    // 插件在中文界面显示为「会话清理」。包名、模块 ID、市场条目 name 等
+    // 技术标识必须保持英文 dsh-archive-cleanup，不要随显示名一起修改。
     const zh = {
       nav: '会话清理',
       title: '会话清理',
@@ -133,125 +135,9 @@ window.__ModuleLoader__.load({
       sizeUnknown: '大小未知',
     }
 
-    const en = {
-      nav: 'Session cleanup',
-      title: 'Session cleanup',
-      intro: 'Review and permanently delete archived sessions and ungrouped sessions to free disk space. Grouped, unarchived sessions are not listed. Deletion is permanent.',
-      refresh: 'Refresh',
-      refreshing: 'Refreshing…',
-      loading: 'Loading cleanable sessions…',
-      loadFailed: 'Could not load cleanable sessions',
-      refreshFailed: 'Refreshing the list failed; the data shown may be stale.',
-      retry: 'Retry',
-      summary: '{n} cleanable sessions',
-      showing: 'Showing {n}',
-      sizeApprox: 'About {size} reclaimable',
-      sizePartial: 'About {size} known reclaimable (some sizes unavailable)',
-      sizeRow: 'About {size} total',
-      sizeRowPartial: 'About {size} known total (some sizes unavailable)',
-      searchPlaceholder: 'Search title, path, or session ID',
-      searchLabel: 'Search cleanable sessions',
-      scopeLabel: 'Show',
-      scopeAll: 'All ({n})',
-      scopeArchived: 'Archived ({n})',
-      scopeUngrouped: 'Ungrouped ({n})',
-      scopeAllTitle: 'All cleanable sessions, deduplicated',
-      scopeArchivedTitle: 'All archived sessions, including sessions with no workspace',
-      scopeUngroupedTitle: 'All ungrouped sessions, including archived ones',
-      scopeArchivedName: 'Archived',
-      scopeUngroupedName: 'Ungrouped',
-      sortLabel: 'Sort by',
-      sortNewest: 'Newest first',
-      sortOldest: 'Oldest first',
-      sortLargest: 'Largest first',
-      selectAll: 'Select all deletable',
-      selected: '{n} selected',
-      selectedRelated: '{n} related sessions included',
-      selectedReclaim: 'About {size} to be freed',
-      selectedReclaimPartial: 'About {size} known to be freed',
-      hiddenSelectedNote: '{hidden} outside the current result',
-      clearSelection: 'Clear selection',
-      deleteSelected: 'Delete selected ({n})',
-      deleteOne: 'Delete',
-      deleteOneAria: 'Permanently delete session {title}',
-      deleteOneLiveAria: 'Session {title} is in use by DSH; restart DSH before deleting it',
-      deleteOneUnknownAria: 'Usage status for session {title} is unknown; refresh and try again',
-      selectRow: 'Select session {title}',
-      selectRowLive: 'Session {title} is in use by DSH; restart DSH before deleting it',
-      selectRowUnknown: 'Usage status for session {title} is unknown; refresh and try again',
-      untitled: 'Untitled session',
-      noWorkspace: 'No workspace',
-      tagArchived: 'Archived',
-      tagUngrouped: 'Ungrouped',
-      created: 'Created {date}',
-      events: 'Events: {n}',
-      eventsPartial: 'Events: {n}+',
-      descendants: 'Subagents/side chats: {n}',
-      descendantsShort: 'Includes {n} related',
-      liveTag: 'In use by DSH',
-      liveTagTitle: 'This session or one of its related sessions is still held by the running DSH process; restart DSH before deleting it',
-      liveNote: 'Deletion is temporarily disabled for {n} cleanable sessions still in use by this DSH process (including related sessions). Fully quit DeepSeek Harness (including any tray or background process), do not reopen these sessions, then return here.',
-      liveUnknownNote: 'Could not read which sessions are in use by this DSH process, so deletion is temporarily disabled. Refresh the page; if this persists, fully quit and reopen DeepSeek Harness.',
-      liveUnknownTitle: 'Usage status is unknown. Refresh and try again.',
-      confirmLiveNote: '{n} selected session(s) are still held by the running DSH process; deleting now will fail. Fully quit and reopen DeepSeek Harness, then return and delete them.',
-      missingNote: 'Archived records whose stored session is missing: {n}. You can remove these stale records.',
-      missingOnlyTitle: 'No sessions can be deleted',
-      missingOnlyDesc: '{n} archived records have no stored session file. You can remove these stale records.',
-      forgetMissing: 'Remove stale records ({n})',
-      forgetting: 'Removing…',
-      forgetSummary: 'Removed {n} stale archived records',
-      forgetFailed: 'Could not remove stale archived records',
-      staleCacheNote: '{n} stale ungrouped session summaries are still cached. Their session files no longer exist, but the sidebar may still show these old conversations. Clearing removes only the stale summaries and cached metadata; it deletes no session data.',
-      clearStale: 'Clear stale summaries ({n})',
-      clearingStale: 'Clearing cache…',
-      clearStaleSummary: 'Cleared {n} stale session summaries',
-      clearStaleHint: 'The sidebar normally updates automatically; refresh the page if old conversations remain.',
-      clearStaleFailed: 'Could not clear stale session summaries',
-      updatedAt: 'Updated {time}',
-      noDeleteSupport: 'The current session store does not support permanent deletion; the list is read-only.',
-      emptyTitle: 'No sessions to clean up',
-      emptyDesc: 'Archived sessions and ungrouped sessions appear here; grouped, unarchived sessions are not shown. Archive a session from its sidebar menu to clean it up here.',
-      overlapHint: 'Archived and Ungrouped can overlap: {n} sessions belong to both and appear once under All.',
-      noResultsTitle: 'No sessions match',
-      noResultsDesc: 'Try another search; if a scope is active, you can also switch scope.',
-      clearSearch: 'Clear search',
-      clearSearchAndScope: 'Clear search and scope',
-      scopeEmptyTitle: 'No sessions in {scope}',
-      scopeEmptyDesc: 'Switch to All or another scope to see other sessions.',
-      viewAllScopes: 'View all scopes',
-      confirmTitleOne: 'Permanently delete this session?',
-      confirmTitleMany: 'Permanently delete these {n} sessions?',
-      confirmWarning: "This removes the selected sessions' full history together with their subagent and side-chat sessions. It cannot be undone.",
-      confirmImpactRoots: 'Permanently delete {n} sessions',
-      confirmImpactChildren: 'Also delete {n} related sessions',
-      confirmImpactSize: 'About {size} to be freed',
-      confirmImpactSizePartial: 'About {size} known to be freed',
-      confirmHiddenNote: '{hidden} selected sessions are outside the current result but will still be permanently deleted.',
-      confirmListLabelCount: 'Sessions to delete ({n})',
-      notInView: 'Outside current result',
-      confirmCheck: 'I understand this permanently deletes the selected sessions and their related sessions, and cannot be undone',
-      confirmCancel: 'Cancel',
-      confirmDelete: 'Delete permanently',
-      deletingProgress: 'Deleting… {done}/{total}',
-      deletedSummaryOne: 'Permanently deleted 1 session',
-      deletedSummaryMany: 'Permanently deleted {n} sessions',
-      deletedChildren: 'Related sessions also removed: {n}',
-      deletedReclaim: 'About {size} freed',
-      deletedReclaimPartial: 'About {size} known freed',
-      deletedWithFailures: 'Deleted {ok}; {fail} failed',
-      failureLine: '{name}: {message}',
-      errorUnknown: 'Something went wrong. Try again.',
-      errorInvalidIds: 'The request contained invalid session IDs. Refresh and try again.',
-      errorNotEligible: 'The session is outside the cleanup scope; it may have been grouped or already deleted.',
-      errorActive: 'The session is still active and cannot be deleted.',
-      errorSubagent: 'A subagent or side-chat session can only be deleted together with its creator.',
-      errorUnsupported: 'The session store does not support deletion.',
-      errorUnknownSession: 'The session does not exist or was already deleted.',
-      errorTimeout: 'The session did not stop in time. Try again later.',
-      errorOwned: 'This session or one of its related sessions is still held by the running DSH process and cannot be deleted yet. Fully quit DeepSeek Harness (including any tray or background process), then return here and delete it.',
-      errorFailed: 'The session store failed to delete it.',
-      sizeUnknown: 'Size unknown',
-    }
+    // 插件界面仅提供中文：en 与 zh 使用同一份中文词典，
+    // 因此无论 DSH 使用哪种界面语言，插件都显示中文。
+    const en = zh
 
     const CSS = `
 .dsh-ac {
@@ -1192,8 +1078,8 @@ window.__ModuleLoader__.load({
           return item !== undefined && liveKnown && !item.live
         })
         if (existing.length === 0) return
-        // Invalidate an in-flight list refresh so it cannot restore stale rows
-        // underneath the confirmation or after a completed deletion.
+        // 使进行中的列表刷新失效，避免它把过期数据写回确认面板上，
+        // 或在删除完成后把旧行重新带回来。
         loadSeqRef.current += 1
         setRefreshing(false)
         returnFocusRef.current = typeof document !== 'undefined' && document.activeElement instanceof HTMLElement
